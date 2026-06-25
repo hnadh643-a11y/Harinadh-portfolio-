@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+m
+body{
+background:#050816;
+color:#fff;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 20%, rgba(0,255,255,.15), transparent 25%),
+radial-gradient(circle at 80% 30%, rgba(128,0,255,.2), transparent 25%),
+radial-gradient(circle at 50% 80%, rgba(0,150,255,.15), transparent 25%);
+z-index:-1;
+animation:bgMove 10s linear infinite alternate;
+}
+
+@keyframes bgMove{
+100%{transform:scale(1.2);}
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+padding:15px;
+backdrop-filter:blur(12px);
+background:rgba(255,255,255,.05);
+z-index:1000;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+font-size:14px;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00ffff;
+}
+
+section{
+padding:100px 10%;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+border-radius:20px;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero-content img{
+width:180px;
+height:180px;
+border-radius:50%;
+border:4px solid cyan;
+object-fit:cover;
+}
+
+.hero h1{
+font-size:3rem;
+margin-top:20px;
+}
+
+.typing{
+font-size:1.2rem;
+color:#00ffff;
+height:40px;
+}
+
+.btn{
+display:inline-block;
+margin:10px;
+padding:12px 28px;
+border-radius:30px;
+text-decoration:none;
+color:white;
+background:linear-gradient(45deg,#00c6ff,#7b2ff7);
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px cyan;
+}
+
+.title{
+text-align:center;
+margin-bottom:40px;
+font-size:2rem;
+color:#00ffff;
+}
+
+.about p{
+line-height:1.8;
+}
+
+.timeline{
+position:relative;
+padding-left:30px;
+}
+
+.timeline::before{
+content:'';
+position:absolute;
+left:10px;
+top:0;
+height:100%;
+width:3px;
+background:cyan;
+}
+
+.timeline-item{
+margin-bottom:30px;
+position:relative;
+}
+
+.timeline-item::before{
+content:'';
+position:absolute;
+left:-27px;
+top:5px;
+width:15px;
+height:15px;
+background:cyan;
+border-radius:50%;
+}
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.skill{
+padding:20px;
+}
+
+.bar{
+height:8px;
+background:#222;
+border-radius:20px;
+margin-top:10px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(90deg,#00ffff,#7b2ff7);
+width:0;
+transition:2s;
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.card{
+padding:20px;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px rgba(0,255,255,.4);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.certificates{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.cert{
+padding:20px;
+text-align:center;
+}
+
+.profiles{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.profile{
+padding:25px;
+text-align:center;
+}
+
+.profile i{
+font-size:40px;
+color:#00ffff;
+margin-bottom:10px;
+}
+
+.contact-form{
+display:grid;
+gap:15px;
+}
+
+input,textarea{
+padding:12px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,.1);
+color:white;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+footer{
+padding:30px;
+text-align:center;
+background:rgba(255,255,255,.05);
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+color:white;
+text-decoration:none;
+}
+
+.top{
+position:fixed;
+bottom:90px;
+right:20px;
+width:50px;
+height:50px;
+border:none;
+border-radius:50%;
+background:cyan;
+cursor:pointer;
+display:none;
+}
+
+.show{
+display:block;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:2rem;
+}
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<img src="https://via.placeholder.com/180" alt="">
+<h1>Your Name</h1>
+<div class="typing"></div>
+<a href="#" class="btn">Download Resume</a>
+<a href="#contact" class="btn">Contact Me</a>
+</div>
+</section>
+
+<section id="about" class="reveal">
+<h2 class="title">About Me</h2>
+<div class="glass about" style="padding:30px">
+<p>
+Aspiring Software Engineer passionate about Web Development,
+Artificial Intelligence, Cloud Computing and Problem Solving.
+Dedicated to building innovative digital solutions and continuously
+learning emerging technologies.
+</p>
+</div>
+</section>
+
+<section id="education" class="reveal">
+<h2 class="title">Education</h2>
+<div class="glass timeline" style="padding:30px">
+<div class="timeline-item">
+<h3>B.Tech CSE</h3>
+<p>XYZ College | 2023-2027 | CGPA: 8.8</p>
+</div>
+<div class="timeline-item">
+<h3>Intermediate</h3>
+<p>ABC College | 2021-2023 | 92%</p>
+</div>
+</div>
+</section>
+
+<section id="skills" class="reveal">
+<h2 class="title">Skills</h2>
+
+<div class="skills-grid">
+
+<div class="glass skill">
+HTML
+<div class="bar"><div class="fill" data-width="95%"></div></div>
+</div>
+
+<div class="glass skill">
+CSS
+<div class="bar"><div class="fill" data-width="90%"></div></div>
+</div>
+
+<div class="glass skill">
+JavaScript
+<div class="bar"><div class="fill" data-width="85%"></div></div>
+</div>
+
+<div class="glass skill">
+Python
+<div class="bar"><div class="fill" data-width="88%"></div></div>
+</div>
+
+<div class="glass skill">
+Java
+<div class="bar"><div class="fill" data-width="80%"></div></div>
+</div>
+
+<div class="glass skill">
+Artificial Intelligence
+<div class="bar"><div class="fill" data-width="75%"></div></div>
+</div>
+
+</div>
+</section>
+
+<section id="projects" class="reveal">
+<h2 class="title">Projects</h2>
+
+<div class="projects">
+
+<div class="glass card">
+<img src="https://via.placeholder.com/400x200">
+<h3>Portfolio Website</h3>
+<p>HTML, CSS, JavaScript</p>
+<p>Modern responsive portfolio website.</p>
+<a href="#" class="btn">GitHub</a>
+<a href="#" class="btn">Demo</a>
+</div>
+
+<div class="glass card">
+<img src="https://via.placeholder.com/400x200">
+<h3>AI Chatbot</h3>
+<p>Python, AI</p>
+<p>Intelligent chatbot application.</p>
+<a href="#" class="btn">GitHub</a>
+<a href="#" class="btn">Demo</a>
+</div>
+
+</div>
+</section>
+
+<section class="reveal">
+<h2 class="title">Certifications</h2>
+<div class="certificates">
+<div class="glass cert">Cisco Certification</div>
+<div class="glass cert">Cloud Certification</div>
+<div class="glass cert">AI Certification</div>
+<div class="glass cert">Programming Certification</div>
+</div>
+</section>
+
+<section class="reveal">
+<h2 class="title">Coding Profiles</h2>
+
+<div class="profiles">
+
+<div class="glass profile">
+<i class="fab fa-github"></i>
+<h3>GitHub</h3>
+</div>
+
+<div class="glass profile">
+<i class="fab fa-linkedin"></i>
+<h3>LinkedIn</h3>
+</div>
+
+<div class="glass profile">
+<i class="fas fa-code"></i>
+<h3>LeetCode</h3>
+</div>
+
+<div class="glass profile">
+<i class="fab fa-hackerrank"></i>
+<h3>HackerRank</h3>
+</div>
+
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<h2 class="title">Contact</h2>
+
+<div class="glass" style="padding:30px">
+<form class="contact-form">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button class="btn">Send Message</button>
+</form>
+
+<br>
+
+<p>Email: yourmail@gmail.com</p>
+<p>Mobile: +91 XXXXXXXXXX</p>
+<p>Address: Your City, India</p>
+
+</div>
+</section>
+
+<footer>
+© 2026 Student Portfolio | Designed with ❤️
+</footer>
+
+<a href="https://wa.me/911234567890" class="whatsapp">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<button class="top" id="topBtn">
+<i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+const words=[
+"Aspiring Software Engineer",
+"Web Developer",
+"AI Enthusiast",
+"Cloud Learner"
+];
+
+let i=0;
+let j=0;
+let current="";
+let isDeleting=false;
+
+function type(){
+current=words[i];
+
+if(!isDeleting){
+document.querySelector(".typing").textContent=
+current.substring(0,j++);
+if(j>current.length+1){
+isDeleting=true;
+}
+}else{
+document.querySelector(".typing").textContent=
+current.substring(0,j--);
+if(j===0){
+isDeleting=false;
+i=(i+1)%words.length;
+}
+}
+setTimeout(type,isDeleting?60:120);
+}
+type();
+
+const reveals=document.querySelectorAll(".reveal");
+
+function reveal(){
+reveals.forEach(el=>{
+const top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+el.classList.add("active");
+}
+});
+}
+window.addEventListener("scroll",reveal);
+reveal();
+
+const fills=document.querySelectorAll(".fill");
+
+function animateSkills(){
+fills.forEach(fill=>{
+const top=fill.getBoundingClientRect().top;
+if(top<window.innerHeight){
+fill.style.width=fill.dataset.width;
+}
+});
+}
+window.addEventListener("scroll",animateSkills);
+
+const topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+if(window.scrollY>300){
+topBtn.classList.add("show");
+}else{
+topBtn.classList.remove("show");
+}
+});
+
+topBtn.onclick=()=>{
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+};
+</script>
+
+</body>
+</html>
